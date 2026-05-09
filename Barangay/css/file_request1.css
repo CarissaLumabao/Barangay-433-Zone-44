@@ -1,0 +1,348 @@
+:root {
+  --primary-green: #0c9b74;
+  --secondary-green: #04AA6D;
+  --hover-green: #078356;
+  --light-gray: #f4f6fa;
+  --border-gray: #d1d5db;
+  --text-dark: #2d2d2d;
+  --text-light: #6b7280;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-dark);
+}
+
+body{
+  height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fd;
+  color: #2d2d2d;
+}
+
+section{
+  margin-left: 300px;
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: auto;
+}
+  
+#for100vh{
+height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  width: 240px;
+  height: 83vh;
+  background-color: #fff;
+  color: white;
+  border-radius: 10px;
+  border: 1px solid #555;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Keeps top and bottom parts spaced */
+  overflow: auto;
+}
+  
+#sidebartopa {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between menu items */
+}
+
+a{
+  text-decoration: none;
+}
+
+#sidebartopwimg {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+  
+#sidebartopwimg.active {
+  background-color: #04AA6D;
+  color: #000000;
+}
+
+#sidebartopwimg:hover {
+  background-color: #047438dd;
+}
+
+  #sidebartopwimg.active span {
+    color: white; /* Text color for sidebartopwimg anchors when active */
+  }
+  
+  #sidebartopwimg:hover:not(.active) {
+    background-color: #047438dd;
+    color: white;
+  }
+  
+  #sidebartopwimg:not(.active):hover span {
+    color: white;
+  }
+  
+  #sidebartopwimg span{
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
+  }
+  
+#sidebartopwimg img{
+  width: 24px;
+  height: 24px;
+  margin-right: 16px;
+  filter: brightness(0)
+}
+
+#sidebartopwimg.active img{
+  fill: black;
+  filter: brightness(0) saturate(100%);
+}
+
+  #sidebarbottoma {
+    margin-top: auto; /* Push to the bottom */
+  }
+  
+.dashboard-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #000000;
+  padding-top: 40px;
+  margin-bottom: 24px;
+  position: relative;
+  padding-left: 16px;
+  align-items: center;
+}
+
+.dashboard-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 70%;
+  border-radius: 4px;
+}
+
+.dashboard-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-green); /* Or choose a color you like */
+  border-radius: 5px;
+}
+
+  /* Remove margin-top for the profile box */
+  #profilebox {
+    margin-top: 0;
+  }
+  
+  hr{
+    width: 95%;
+    background-color: black;
+  }
+  
+  #profilebox{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    border-radius: 8px;
+    align-items: center;
+    color: black;
+  }
+  
+#profileimage {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #04AA6D;
+  font-size: 24px;
+  color: #fff;
+  text-align: center;
+  line-height: 40px;
+  margin-right: 10px;
+}
+  
+  #namebox{
+    display: flex;
+    flex-direction: column;
+    color: black; 
+    justify-content: center;
+  }
+  
+#namebox h5{
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0px;
+  color: #000000;
+}
+
+#namebox p{
+  font-size: 10px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--text-light);
+}
+  
+  #namebox h5, p{
+    margin: 0;
+  }
+  
+#aboutsection{
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px 20px 20px;
+  margin: 0 auto;
+}
+
+  #aboutsection p{
+    margin-bottom: 20px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns:  repeat(2, 1fr);
+    gap: 1em; /* Space between cards */
+    padding: 1em; /* Padding around the container */
+    align-items: center;
+  }
+
+/* Individual card */
+.card {
+  border-radius: 8px; /* Rounded corners for boxes */
+  --hover-text: #014e35;
+  --bg: #fff;
+  --hover-bg: #8bd0bc;
+  border: 2px solid #464853;
+  width: calc(100% - 2em); /* Ensures cards fill available space minus gap */
+  max-width: 180px; /* Ensures cards do not exceed a certain width */
+  text-align: center;
+  background: var(--bg);
+  padding: 1.5em;
+  padding-block: 1.8em;
+  position: relative;
+  overflow: hidden;
+  transition: .3s cubic-bezier(.6,.4,0,1), transform .15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+    text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Media query for responsive design */
+@media (min-width: 480px) {
+  .card {
+    width: calc(50% - 2em); /* 2 cards per row */
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    width: calc(33.333% - 2em); /* 3 cards per row */
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    width: calc(25% - 2em); /* 4 cards per row */
+  }
+}
+
+  .card__body {
+    color: #464853;
+    line-height: 1.5em;
+    font-size: 1em;
+  }
+  
+  .card > :not(span) {
+    transition: .3s cubic-bezier(.6,.4,0,1);
+  }
+  
+  .card > strong {
+    display: block;
+    font-size: 1.4rem;
+    letter-spacing: -.035em;
+  }
+  
+  .card span {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--hover-text);
+    border-radius: 5px;
+    font-weight: bold;
+    top: 100%;
+    filter: none;
+    transition: all .3s cubic-bezier(.6,.4,0,1);
+  }
+  
+  .card:hover span {
+    top: 0;
+    font-size: 1.2em;
+  }
+  
+  .card:hover {
+    background: var(--hover-bg);
+  }
+  
+  .card:hover>div,.card:hover>strong {
+    opacity: 0;
+  }
+
+  .card img {
+    display: block; /* Makes image a block level element */
+    margin: 0 auto; /* Centers image horizontally */
+    width: 100%; /* Image takes full width of box */
+    max-width: 200px;
+    max-height: 200px; /* Sets a maximum height for images */
+  }
+  
+  .card p {
+    margin: 10px 0; /* Adds space between image and text */
+  }
+
+  a{
+    text-decoration: none;
+    color: black;
+  }
+
+  .card-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 100%;
+}
+
+.description {
+  flex: 1;
+  font-size: 20px;
+  color: #333;
+  max-width: 300px;
+}
